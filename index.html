@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Matrix Calculator</title>
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet" />
+    <script src="app.js"></script>
+</head>
+
+<body>
+    <div class="calculator-app">
+        <header class="app-header">
+            <h1 class="app-title">Matrix Calculator</h1>
+            <div class="controls-bar">
+                <label for="matrix-size" class="size-label">Size:</label>
+                <select id="matrix-size" class="data-input-select" aria-label="Select Matrix Size"
+                    onchange="changeMatrixSize()">
+                    <option value="2" selected>2x2</option>
+                    <option value="3">3x3</option>
+                    <option value="4">4x4</option>
+                </select>
+            </div>
+        </header>
+
+        <main class="data-workspace">
+            <section class="panel-left">
+                <div class="matrix-input-group">
+                    <h2 class="matrix-title">Input Matrix A</h2>
+                    <div id="matrix-a" class="matrix-grid">
+                        <input type="number" id="matrix_1" class="matrix-cell" placeholder="0" min="-999" max="999" />
+                        <input type="number" id="matrix_2" class="matrix-cell" placeholder="0" min="-999" max="999" />
+                        <input type="number" id="matrix_3" class="matrix-cell" placeholder="0" min="-999" max="999" />
+                        <input type="number" id="matrix_4" class="matrix-cell" placeholder="0" min="-999" max="999" />
+                    </div>
+                </div>
+
+                <div id="matrix-a-3" class="matrix-grid" style="display: none">
+                    <input type="number" id="matrix_1_3" class="matrix-cell" placeholder="0" min="-999" max="999" />
+                    <input type="number" id="matrix_2_3" class="matrix-cell" placeholder="0" min="-999" max="999" />
+                    <input type="number" id="matrix_3_3" class="matrix-cell" placeholder="0" min="-999" max="999" />
+                    <input type="number" id="matrix_4_3" class="matrix-cell" placeholder="0" min="-999" max="999" />
+                    <input type="number" id="matrix_5_3" class="matrix-cell" placeholder="0" min="-999" max="999" />
+                    <input type="number" id="matrix_6_3" class="matrix-cell" placeholder="0" min="-999" max="999" />
+                    <input type="number" id="matrix_7_3" class="matrix-cell" placeholder="0" min="-999" max="999" />
+                    <input type="number" id="matrix_8_3" class="matrix-cell" placeholder="0" min="-999" max="999" />
+                    <input type="number" id="matrix_9_3" class="matrix-cell" placeholder="0" min="-999" max="999" />
+                </div>
+
+                <div id="matrix-a-4" class="matrix-grid" style="display:none">
+                    <input type="number" id="matrix_1_4" class="matrix-cell" placeholder="0" min="-999" max="999" />
+                    <input type="number" id="matrix_2_4" class="matrix-cell" placeholder="0" min="-999" max="999" />
+                    <input type="number" id="matrix_3_4" class="matrix-cell" placeholder="0" min="-999" max="999" />
+                    <input type="number" id="matrix_4_4" class="matrix-cell" placeholder="0" min="-999" max="999" />
+
+                    <input type="number" id="matrix_5_4" class="matrix-cell" placeholder="0" min="-999" max="999" />
+                    <input type="number" id="matrix_6_4" class="matrix-cell" placeholder="0" min="-999" max="999" />
+                    <input type="number" id="matrix_7_4" class="matrix-cell" placeholder="0" min="-999" max="999" />
+                    <input type="number" id="matrix_8_4" class="matrix-cell" placeholder="0" min="-999" max="999" />
+
+                    <input type="number" id="matrix_9_4" class="matrix-cell" placeholder="0" min="-999" max="999" />
+                    <input type="number" id="matrix_10_4" class="matrix-cell" placeholder="0" min="-999" max="999" />
+                    <input type="number" id="matrix_11_4" class="matrix-cell" placeholder="0" min="-999" max="999" />
+                    <input type="number" id="matrix_12_4" class="matrix-cell" placeholder="0" min="-999" max="999" />
+
+                    <input type="number" id="matrix_13_4" class="matrix-cell" placeholder="0" min="-999" max="999" />
+                    <input type="number" id="matrix_14_4" class="matrix-cell" placeholder="0" min="-999" max="999" />
+                    <input type="number" id="matrix_15_4" class="matrix-cell" placeholder="0" min="-999" max="999" />
+                    <input type="number" id="matrix_16_4" class="matrix-cell" placeholder="0" min="-999" max="999" />
+                </div>
+
+
+                <div class="op-controls-inline">
+                    <button class="op-button op-add" onclick="Addition()">
+                        Addition
+                    </button>
+                    <button class="op-button op-subtract" onclick="subtraction()">
+                        Subtraction
+                    </button>
+                    <button class="op-button op-multiply" onclick="multiplication()">
+                        Multiplication
+                    </button>
+                </div>
+            </section>
+
+            <section class="panel-center">
+                <div class="matrix-input-group">
+                    <h2 class="matrix-title">Input Matrix B</h2>
+                    <div id="matrix-b" class="matrix-grid">
+                        <input type="number" id="matrix_5" class="matrix-cell" placeholder="0" min="-999" max="999" />
+                        <input type="number" id="matrix_6" class="matrix-cell" placeholder="0" min="-999" max="999" />
+                        <input type="number" id="matrix_7" class="matrix-cell" placeholder="0" min="-999" max="999" />
+                        <input type="number" id="matrix_8" class="matrix-cell" placeholder="0" min="-999" max="999" />
+                    </div>
+                    <div id="matrix-b-3" class="matrix-grid" style="display: none">
+                        <input type="number" id="matrix_10_3" class="matrix-cell" placeholder="0" min="-999"
+                            max="999" />
+                        <input type="number" id="matrix_11_3" class="matrix-cell" placeholder="0" min="-999"
+                            max="999" />
+                        <input type="number" id="matrix_12_3" class="matrix-cell" placeholder="0" min="-999"
+                            max="999" />
+                        <input type="number" id="matrix_13_3" class="matrix-cell" placeholder="0" min="-999"
+                            max="999" />
+                        <input type="number" id="matrix_14_3" class="matrix-cell" placeholder="0" min="-999"
+                            max="999" />
+                        <input type="number" id="matrix_15_3" class="matrix-cell" placeholder="0" min="-999"
+                            max="999" />
+                        <input type="number" id="matrix_16_3" class="matrix-cell" placeholder="0" min="-999"
+                            max="999" />
+                        <input type="number" id="matrix_17_3" class="matrix-cell" placeholder="0" min="-999"
+                            max="999" />
+                        <input type="number" id="matrix_18_3" class="matrix-cell" placeholder="0" min="-999"
+                            max="999" />
+                    </div>
+
+
+                    <div id="matrix-b-4" class="matrix-grid" style="display:none">
+                        <input type="number" id="matrix_17_4" class="matrix-cell" placeholder="0" min="-999"
+                            max="999" />
+                        <input type="number" id="matrix_18_4" class="matrix-cell" placeholder="0" min="-999"
+                            max="999" />
+                        <input type="number" id="matrix_19_4" class="matrix-cell" placeholder="0" min="-999"
+                            max="999" />
+                        <input type="number" id="matrix_20_4" class="matrix-cell" placeholder="0" min="-999"
+                            max="999" />
+
+                        <input type="number" id="matrix_21_4" class="matrix-cell" placeholder="0" min="-999"
+                            max="999" />
+                        <input type="number" id="matrix_22_4" class="matrix-cell" placeholder="0" min="-999"
+                            max="999" />
+                        <input type="number" id="matrix_23_4" class="matrix-cell" placeholder="0" min="-999"
+                            max="999" />
+                        <input type="number" id="matrix_24_4" class="matrix-cell" placeholder="0" min="-999"
+                            max="999" />
+
+                        <input type="number" id="matrix_25_4" class="matrix-cell" placeholder="0" min="-999"
+                            max="999" />
+                        <input type="number" id="matrix_26_4" class="matrix-cell" placeholder="0" min="-999"
+                            max="999" />
+                        <input type="number" id="matrix_27_4" class="matrix-cell" placeholder="0" min="-999"
+                            max="999" />
+                        <input type="number" id="matrix_28_4" class="matrix-cell" placeholder="0" min="-999"
+                            max="999" />
+
+                        <input type="number" id="matrix_29_4" class="matrix-cell" placeholder="0" min="-999"
+                            max="999" />
+                        <input type="number" id="matrix_30_4" class="matrix-cell" placeholder="0" min="-999"
+                            max="999" />
+                        <input type="number" id="matrix_31_4" class="matrix-cell" placeholder="0" min="-999"
+                            max="999" />
+                        <input type="number" id="matrix_32_4" class="matrix-cell" placeholder="0" min="-999"
+                            max="999" />
+                    </div>
+
+                </div>
+            </section>
+
+            <section class="panel-right">
+                <div class="result-container">
+                    <h2 class="matrix-title result-title-label">Result Matrix C</h2>
+                    <div id="matrix-result" class="matrix-grid result-grid">
+                        <input type="number" id="matrix_result_0" class="matrix-cell result-cell" value="-" readonly />
+                        <input type="number" id="matrix_result_1" class="matrix-cell result-cell" value="-" readonly />
+                        <input type="number" id="matrix_result_2" class="matrix-cell result-cell" value="-" readonly />
+                        <input type="number" id="matrix_result_3" class="matrix-cell result-cell" value="-" readonly />
+                    </div>
+                    <div id="matrix-result-3" class="matrix-grid" style="display: none">
+                        <input type="number" id="matrix_result_0_3" class="matrix-cell result-cell" value="-"
+                            readonly />
+                        <input type="number" id="matrix_result_1_3" class="matrix-cell result-cell" value="-"
+                            readonly />
+                        <input type="number" id="matrix_result_2_3" class="matrix-cell result-cell" value="-"
+                            readonly />
+                        <input type="number" id="matrix_result_3_3" class="matrix-cell result-cell" value="-"
+                            readonly />
+                        <input type="number" id="matrix_result_4_3" class="matrix-cell result-cell" value="-"
+                            readonly />
+                        <input type="number" id="matrix_result_5_3" class="matrix-cell result-cell" value="-"
+                            readonly />
+                        <input type="number" id="matrix_result_6_3" class="matrix-cell result-cell" value="-"
+                            readonly />
+                        <input type="number" id="matrix_result_7_3" class="matrix-cell result-cell" value="-"
+                            readonly />
+                        <input type="number" id="matrix_result_8_3" class="matrix-cell result-cell" value="-"
+                            readonly />
+                    </div>
+
+
+
+                    <div id="matrix-result-4" class="matrix-grid" style="display:none">
+                        <input type="number" id="matrix_result_0_4" class="matrix-cell result-cell" value="-" readonly>
+                        <input type="number" id="matrix_result_1_4" class="matrix-cell result-cell" value="-" readonly>
+                        <input type="number" id="matrix_result_2_4" class="matrix-cell result-cell" value="-" readonly>
+                        <input type="number" id="matrix_result_3_4" class="matrix-cell result-cell" value="-" readonly>
+
+                        <input type="number" id="matrix_result_4_4" class="matrix-cell result-cell" value="-" readonly>
+                        <input type="number" id="matrix_result_5_4" class="matrix-cell result-cell" value="-" readonly>
+                        <input type="number" id="matrix_result_6_4" class="matrix-cell result-cell" value="-" readonly>
+                        <input type="number" id="matrix_result_7_4" class="matrix-cell result-cell" value="-" readonly>
+
+                        <input type="number" id="matrix_result_8_4" class="matrix-cell result-cell" value="-" eadonly>
+                        <input type="number" id="matrix_result_9_4" class="matrix-cell result-cell" value="-" eadonly>
+                        <input type="number" id="matrix_result_10_4" class="matrix-cell result-cell" value="-" readonly>
+                        <input type="number" id="matrix_result_11_4" class="matrix-cell result-cell" value="-" readonly>
+
+                        <input type="number" id="matrix_result_12_4" class="matrix-cell result-cell" value="-" readonly>
+                        <input type="number" id="matrix_result_13_4" class="matrix-cell result-cell" value="-" readonly>
+                        <input type="number" id="matrix_result_14_4" class="matrix-cell result-cell" value="-" readonly>
+                        <input type="number" id="matrix_result_15_4" class="matrix-cell result-cell" value="-" readonly>
+                    </div>
+
+                </div>
+                <div class="gap"></div>
+
+                <div class="instructional-panel">
+                    <h3 class="panel-title">Data Entry Guidelines</h3>
+                    <p id="instruction-text">
+                        Please enter numerical values for all matrix elements. The
+                        recommended input range is currently <strong>[-999, 999]</strong>.
+                    </p>
+                    <h3 class="panel-title">Operation Guide</h3>
+                    <ul>
+                        <li>
+                            <span class="guide-op">A + B / A - B</span>: Requires matrices A
+                            and B to be the same size.
+                        </li>
+                        <li>
+                            <span class="guide-op">A × B</span>: Requires A's columns to
+                            equal B's rows (size must be the same here).
+                        </li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+
+</html>
+
+
